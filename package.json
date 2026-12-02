@@ -1,0 +1,44 @@
+{
+  "name": "@postyard-mail/cli",
+  "version": "0.1.0",
+  "description": "Command line for Postyard: email on your own domains for people and AI agents",
+  "keywords": ["postyard", "email", "cli", "mailbox", "inbox", "ai-agents"],
+  "homepage": "https://postyard.dev",
+  "bugs": "https://github.com/postyard-mail/postyard-cli/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/postyard-mail/postyard-cli.git"
+  },
+  "license": "MIT",
+  "author": "Postyard",
+  "type": "module",
+  "engines": {
+    "node": ">=20.3"
+  },
+  "bin": {
+    "postyard": "dist/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc",
+    "prepack": "pnpm build",
+    "prepublishOnly": "node -e \"for (const f of process.argv.slice(1)) if (/<[A-Z_]+>/.test(fs.readFileSync(f, 'utf8'))) { console.error(f + ' still has a placeholder in angle brackets'); process.exit(1) }\" package.json README.md",
+    "lint": "oxlint --deny-warnings src test",
+    "test": "pnpm build && node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@postyard-mail/sdk": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.25",
+    "oxlint": "1.90.0",
+    "typescript": "5.9.3"
+  }
+}
